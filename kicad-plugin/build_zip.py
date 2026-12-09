@@ -4,11 +4,11 @@ Plugin and Content Manager expects) and validate metadata.json against
 the vendored PCM v1 schema.
 
 Usage: python3 build_zip.py
-Output: dist/cplfix-1.0.0.zip (+ its SHA-256 and sizes, the numbers the
+Output: dist/cplfix-1.1.0.zip (+ its SHA-256 and sizes, the numbers the
 submission copy of the metadata needs).
 
 Archive layout (dev-docs.kicad.org/en/addons, Python plugins):
-    cplfix-1.0.0.zip
+    cplfix-1.1.0.zip
     |- plugins/cplfix.py
     |- plugins/cplfix_core.py
     |- plugins/__init__.py
@@ -23,7 +23,7 @@ import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 FILES = [
     ("plugins/cplfix.py", "plugins/cplfix.py"),

@@ -7,10 +7,10 @@ PCBWay and MacroFab. The web tool is at [cplfix.com](https://cplfix.com)
 — free, no accounts, no API key. This repo holds the integrations that
 call the same API, so the numbers can never disagree with the site:
 
-- **[kicad-plugin/](kicad-plugin/)** — KiCad ActionPlugin (KiCad 7/8/9).
+- **[kicad-plugin/](kicad-plugin/)** — KiCad ActionPlugin (KiCad 7, 8, 9 and 10).
   Runs from the PCB editor, sends the open board's placement to the
   CPLfix API, saves the corrected CSV next to the board. See its
-  README for install steps; the `v1.0.0` release zip is what gets
+  README for install steps; the `v1.1.0` release zip is what gets
   submitted to the KiCad Plugin and Content Manager.
 - **[github-action/](github-action/)** — `normalize-cpl-action`. Finds
   `.pos`/`.csv` files in a repo, normalizes each via the API on every

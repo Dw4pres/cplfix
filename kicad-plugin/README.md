@@ -17,7 +17,7 @@ builds the `.pos` text and reports what the API returns.
    **Tools → External Plugins → CPLfix — Normalize CPL Rotations**.
 
 ### Manual install (works today)
-1. Download the latest release zip (`cplfix-1.0.0.zip`) — or build it
+1. Download the latest release zip (`cplfix-1.1.0.zip`) — or build it
    with `python3 build_zip.py` (needs `jsonschema` + `Pillow`, stdlib
    otherwise).
 2. Unzip it. Copy the contents of `plugins/` into your KiCad plugins
@@ -52,10 +52,11 @@ ordering — it is the final authority.
   shown in the report.
 
 ## Compatibility
-- KiCad **7, 8 and 9** (SWIG `pcbnew` runtime — see `metadata.json`,
-  `runtime: swig`, `kicad_version_max: 9.0`).
-- KiCad 9 deprecated the SWIG bindings and KiCad 10 removes them; an
-  IPC-API version of this plugin will be needed for KiCad 10+.
+- KiCad **7, 8, 9 and 10** (SWIG `pcbnew` runtime — see `metadata.json`,
+  `runtime: swig`, `kicad_version_max: 10.0`).
+- KiCad 10 shows a deprecation warning for the SWIG bindings this plugin
+  uses; this is expected and harmless. KiCad 11 will require a new
+  IPC-based version of the plugin.
 - Needs network access to `cplfix.com`. If the API cannot be reached,
   the plugin reports the failure in a message box — never a traceback.
 
@@ -69,7 +70,7 @@ ordering — it is the final authority.
 | `metadata.submit.json` | Submission copy with `download_*` placeholders — fill in at publish time. |
 | `resources/icon.png` | 64×64 PCM icon. |
 | `schemas/pcm.v1.schema.json` | Vendored KiCad PCM v1 schema (from https://go.kicad.org/pcm/schemas/v1). |
-| `build_zip.py` | Validates `metadata.json` and builds `dist/cplfix-1.0.0.zip`. |
+| `build_zip.py` | Validates `metadata.json` and builds `dist/cplfix-1.1.0.zip`. |
 | `tests/test_plugin.py` | Unit tests with a stubbed pcbnew, incl. a live API check. |
 
 ## Tests
@@ -82,8 +83,8 @@ verifying the hand-checked rows (`U1,10,-20,Top,270`,
 `U2,30,-20,Bottom,0`, `Q1,40,-10,Bottom,90`).
 
 ## Publishing (not done — needs Casey's steps)
-1. Create the public GitHub repo and a `v1.0.0` release with
-   `dist/cplfix-1.0.0.zip` attached.
+1. Create the public GitHub repo and a `v1.1.0` release with
+   `dist/cplfix-1.1.0.zip` attached.
 2. Copy the zip's SHA-256, byte size and install size (printed by
    `build_zip.py`) into `metadata.submit.json`, replacing the
    `download_*` placeholders.
