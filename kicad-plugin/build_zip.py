@@ -23,7 +23,7 @@ import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 
 FILES = [
     ("plugins/cplfix.py", "plugins/cplfix.py"),
